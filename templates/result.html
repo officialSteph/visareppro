@@ -1,0 +1,164 @@
+{% extends "base.html" %}
+
+{% block head %}
+<!-- FAQPage schema -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {% for item in faq_items %}
+    {
+      "@type": "Question",
+      "name": {{ item.q | tojson }},
+      "acceptedAnswer": { "@type": "Answer", "text": {{ item.a | tojson }} }
+    }{% if not loop.last %},{% endif %}
+    {% endfor %}
+  ]
+}
+</script>
+
+<!-- BreadcrumbList schema -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type":"ListItem","position":1,"name":"Home","item":"{{ base_url }}/"},
+    {"@type":"ListItem","position":2,"name":"{{ passport.name }} Passport","item":"{{ base_url }}/visa-free-countries/{{ passport.code }}"},
+    {"@type":"ListItem","position":3,"name":"{{ destination.name }}","item":"{{ canonical }}"}
+  ]
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<!-- Breadcrumb -->
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <a href="/">Home</a>
+  <span class="bc-sep">›</span>
+  <a href="/visa-free-countries/{{ passport.code }}">{{ passport.name }} Passport</a>
+  <span class="bc-sep">›</span>
+  <span aria-current="page">{{ destination.name }}</span>
+</nav>
+
+<article class="result-page" itemscope itemtype="https://schema.org/Article">
+  <h1 itemprop="headline">{{ h1 }}</h1>
+  <p class="result-subtitle">
+    {{ passport.flag }} {{ passport.name }} passport →
+    {{ destination.flag }} {{ destination.name }}
+    &nbsp;·&nbsp; <time datetime="{{ visa.last_updated[:10] }}">Updated {{ visa.last_updated[:10] }}</time>
+  </p>
+
+  <!-- Verdict -->
+  <div class="verdict-card verdict-{{ color }}" role="region" aria-label="Visa requirement verdict">
+    <div class="verdict-icon" aria-hidden="true">
+      {% if req == 'visa_free' %}✅
+      {% elif req == 'visa_on_arrival' %}🛬
+      {% elif req == 'e_visa' %}💻
+      {% elif req == 'visa_required' %}📋
+      {% else %}🚫{% endif %}
+    </div>
+    <div class="verdict-body">
+      <div class="verdict-label">{{ label }}</div>
+      <div class="verdict-desc">{{ description }}</div>
+      {% if duration_text %}
+      <div class="verdict-duration">
+        <strong>Maximum stay:</strong> {{ duration_text }}
+      </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Mobile ad slot (below verdict on small screens) -->
+  <div class="ad-mobile" aria-label="Advertisement">
+    {% if adsense_id %}
+    <ins class="adsbygoogle" style="display:block" data-ad-client="{{ adsense_id }}"
+         data-ad-slot="MOBILE_RECT_SLOT_ID" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    {% else %}
+    <div class="ad-placeholder-label ad-mobile-label">Ad — 300×250 (mobile)</div>
+    {% endif %}
+  </div>
+
+  <!-- Documents checklist -->
+  {% if documents %}
+  <section class="docs-section">
+    <h2>Required Documents</h2>
+    <ul class="docs-list">
+      {% for doc in documents %}
+      <li class="doc-item">
+        <span class="doc-check" aria-hidden="true">☐</span>
+        <span>{{ doc }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+    <p class="docs-note">⚠ Requirements may vary. Confirm with the {{ destination.name }} embassy before travel.</p>
+  </section>
+  {% endif %}
+
+  <!-- Notes from Wikipedia -->
+  {% if visa.notes %}
+  <section class="notes-section">
+    <h2>Additional Information</h2>
+    <div class="notes-box">{{ visa.notes }}</div>
+  </section>
+  {% endif %}
+
+  <!-- Official source -->
+  {% if visa.official_url %}
+  <div class="official-link">
+    <a href="{{ visa.official_url }}" target="_blank" rel="noopener noreferrer nofollow">
+      📎 View official source (Wikipedia) →
+    </a>
+  </div>
+  {% endif %}
+
+  <!-- FAQ -->
+  <section class="faq-section">
+    <h2>Frequently Asked Questions</h2>
+    <dl class="faq-list">
+      {% for item in faq_items %}
+      <div class="faq-item">
+        <dt>{{ item.q }}</dt>
+        <dd>{{ item.a }}</dd>
+      </div>
+      {% endfor %}
+    </dl>
+  </section>
+
+  <!-- Disclaimer -->
+  <div class="disclaimer" role="note">
+    <strong>⚠ Important disclaimer:</strong> Visa rules change frequently and without notice.
+    The information on this page is sourced from publicly available data and may not reflect the
+    latest requirements. Always verify with the official {{ destination.name }} embassy, consulate,
+    or immigration authority before making travel arrangements.
+  </div>
+
+  <!-- Related destinations -->
+  {% if related %}
+  <section class="related-section">
+    <h2>Other Countries for {{ passport.nationality }} Passport Holders</h2>
+    <div class="related-grid">
+      {% for item in related %}
+      <a href="/visa/{{ passport.slug }}/{{ item.country.slug }}"
+         class="related-card related-{{ item.color }}"
+         title="{{ passport.nationality }} to {{ item.country.name }}">
+        <span class="related-flag">{{ item.country.code | flag }}</span>
+        <span class="related-name">{{ item.country.name }}</span>
+        <span class="related-badge badge-{{ item.color }}">{{ item.label }}</span>
+        {% if item.duration %}<span class="related-dur">{{ item.duration }}</span>{% endif %}
+      </a>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  <div class="back-links">
+    <a href="/" class="btn-back">← New Search</a>
+    <a href="/visa-free-countries/{{ passport.code }}" class="btn-secondary">
+      All countries for {{ passport.nationality }} passport →
+    </a>
+  </div>
+</article>
+{% endblock %}

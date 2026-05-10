@@ -1,0 +1,46 @@
+{
+  "defaults": {
+    "visa_free": [
+      "Valid passport (minimum 6 months validity beyond your intended stay)",
+      "Return or onward ticket",
+      "Proof of accommodation (hotel booking or host invitation)",
+      "Proof of sufficient funds for the duration of stay"
+    ],
+    "visa_on_arrival": [
+      "Valid passport (minimum 6 months validity beyond your intended stay)",
+      "Completed arrival card / disembarkation form",
+      "2 recent passport-size photographs (35mm × 45mm)",
+      "Return or onward ticket",
+      "Proof of accommodation (hotel booking or host invitation)",
+      "Proof of sufficient funds for the duration of stay",
+      "Visa fee payment (cash — USD or local currency accepted at most ports)"
+    ],
+    "e_visa": [
+      "Valid passport (minimum 6 months validity beyond your intended stay)",
+      "Approved e-Visa document (print a copy or save digitally)",
+      "Digital passport-size photograph uploaded during online application",
+      "Return or onward ticket",
+      "Proof of accommodation",
+      "E-Visa application fee payment receipt"
+    ],
+    "visa_required": [
+      "Valid passport (minimum 6 months validity beyond your intended stay)",
+      "Completed and signed visa application form",
+      "Recent passport-size photographs (usually 2–4; check embassy requirements)",
+      "Bank statements for the last 3–6 months showing sufficient funds",
+      "Proof of employment, self-employment, or enrolment in an educational institution",
+      "Flight reservations or travel itinerary",
+      "Hotel / accommodation bookings for entire trip",
+      "Travel insurance with minimum coverage (typically USD 30,000 or equivalent)",
+      "Visa application fee (non-refundable; check current fee with the embassy)"
+    ],
+    "no_admission": []
+  },
+  "notes": {
+    "visa_free": "Requirements can vary. Some countries impose entry conditions even for visa-free travellers. Always check the latest requirements before departure.",
+    "visa_on_arrival": "Visa-on-arrival is granted at the port of entry and is not guaranteed. Have all documents ready to present to the immigration officer.",
+    "e_visa": "Apply for your e-Visa at least 3–5 business days before travel. Some countries require it 2–4 weeks in advance.",
+    "visa_required": "Apply at the embassy or consulate of your destination country well in advance — processing times can range from 5 business days to 8 weeks.",
+    "no_admission": "Entry is currently not permitted for holders of this passport. Contact the destination country's embassy for the latest information."
+  }
+}

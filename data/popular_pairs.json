@@ -1,0 +1,22 @@
+[
+  {"passport": "NG", "destination": "US"},
+  {"passport": "IN", "destination": "US"},
+  {"passport": "GH", "destination": "US"},
+  {"passport": "PK", "destination": "GB"},
+  {"passport": "US", "destination": "FR"},
+  {"passport": "US", "destination": "DE"},
+  {"passport": "US", "destination": "JP"},
+  {"passport": "US", "destination": "AU"},
+  {"passport": "IN", "destination": "GB"},
+  {"passport": "IN", "destination": "CA"},
+  {"passport": "NG", "destination": "GB"},
+  {"passport": "CN", "destination": "US"},
+  {"passport": "BR", "destination": "US"},
+  {"passport": "US", "destination": "AE"},
+  {"passport": "PH", "destination": "US"},
+  {"passport": "MY", "destination": "GB"},
+  {"passport": "US", "destination": "IT"},
+  {"passport": "US", "destination": "ES"},
+  {"passport": "ZA", "destination": "GB"},
+  {"passport": "ID", "destination": "US"}
+]

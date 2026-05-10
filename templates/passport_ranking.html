@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block head %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type":"ListItem","position":1,"name":"Home","item":"{{ base_url }}/"},
+    {"@type":"ListItem","position":2,"name":"Passport Rankings","item":"{{ canonical }}"}
+  ]
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <a href="/">Home</a>
+  <span class="bc-sep">›</span>
+  <span aria-current="page">Passport Rankings</span>
+</nav>
+
+<article class="ranking-page">
+  <h1>{{ h1 }}</h1>
+  <p class="result-subtitle">
+    Ranked by number of visa-free + visa-on-arrival destinations worldwide.
+    Score is computed from our live dataset of {{ rankings | length }}+ passports.
+  </p>
+
+  {% if rankings %}
+  <div class="rank-table-wrap">
+    <table class="rank-table" aria-label="Passport strength rankings">
+      <thead>
+        <tr>
+          <th scope="col" class="col-rank">Rank</th>
+          <th scope="col" class="col-country">Country</th>
+          <th scope="col" class="col-free">Visa-Free</th>
+          <th scope="col" class="col-voa">Visa on Arrival</th>
+          <th scope="col" class="col-total">Total Access</th>
+          <th scope="col" class="col-action"></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in rankings %}
+        <tr class="{% if loop.index <= 3 %}top-rank{% endif %}">
+          <td class="col-rank">
+            {% if loop.index == 1 %}🥇
+            {% elif loop.index == 2 %}🥈
+            {% elif loop.index == 3 %}🥉
+            {% else %}{{ r.rank }}{% endif %}
+          </td>
+          <td class="col-country">
+            <span class="table-flag">{{ r.country_code | flag }}</span>
+            <a href="/visa-free-countries/{{ r.country_code }}">{{ r.name }}</a>
+          </td>
+          <td class="col-free"><span class="score-pill score-green">{{ r.visa_free_score }}</span></td>
+          <td class="col-voa"><span class="score-pill score-blue">{{ r.visa_on_arrival_score }}</span></td>
+          <td class="col-total"><strong>{{ r.total_score }}</strong></td>
+          <td class="col-action">
+            <a href="/visa-free-countries/{{ r.country_code }}" class="table-link">View →</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="empty-state">
+    <p>Rankings are being computed. Please check back in a moment.</p>
+    <a href="/" class="btn-back">← Back to Search</a>
+  </div>
+  {% endif %}
+
+  <div class="disclaimer" role="note">
+    <strong>About this ranking:</strong> Scores are computed from the Passport Index dataset and enriched
+    via Wikipedia. A country earns one point per visa-free destination and one point per visa-on-arrival
+    destination. Ranks may differ slightly from commercial indices due to data source differences.
+  </div>
+</article>
+{% endblock %}

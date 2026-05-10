@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="error-page">
+  <div class="error-icon" aria-hidden="true">🗺</div>
+  <h1>Page Not Found</h1>
+  <p>
+    We couldn't find that page. The country name may be misspelled, or this pair
+    isn't in our database yet. Try searching from the home page.
+  </p>
+  <div class="back-links">
+    <a href="/" class="btn-back">← Back to Search</a>
+    <a href="/passport-ranking" class="btn-secondary">Passport Rankings →</a>
+  </div>
+</div>
+{% endblock %}

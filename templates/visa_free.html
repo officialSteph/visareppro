@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block head %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type":"ListItem","position":1,"name":"Home","item":"{{ base_url }}/"},
+    {"@type":"ListItem","position":2,"name":"Visa-Free Countries","item":"{{ canonical }}"}
+  ]
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <a href="/">Home</a>
+  <span class="bc-sep">›</span>
+  <span aria-current="page">{{ country.nationality }} Passport — Visa-Free Countries</span>
+</nav>
+
+<article class="vf-page">
+  <h1>{{ h1 }}</h1>
+  <p class="result-subtitle">
+    {{ country.flag }} {{ country.name }} passport
+    {% if rank %}
+    &nbsp;·&nbsp; Passport rank: <strong>#{{ rank.rank }}</strong>
+    &nbsp;·&nbsp; Total access: <strong>{{ rank.total_score }}</strong> destinations
+    {% endif %}
+  </p>
+
+  <!-- Summary stats -->
+  <div class="stat-row">
+    <div class="stat-card stat-green">
+      <div class="stat-num">{{ groups.visa_free | length }}</div>
+      <div class="stat-label">Visa Free</div>
+    </div>
+    <div class="stat-card stat-blue">
+      <div class="stat-num">{{ groups.visa_on_arrival | length }}</div>
+      <div class="stat-label">Visa on Arrival</div>
+    </div>
+    <div class="stat-card stat-orange">
+      <div class="stat-num">{{ groups.e_visa | length }}</div>
+      <div class="stat-label">eVisa</div>
+    </div>
+    <div class="stat-card stat-red">
+      <div class="stat-num">{{ groups.visa_required | length }}</div>
+      <div class="stat-label">Visa Required</div>
+    </div>
+    <div class="stat-card stat-dark">
+      <div class="stat-num">{{ groups.no_admission | length }}</div>
+      <div class="stat-label">No Admission</div>
+    </div>
+  </div>
+
+  {% set section_data = [
+    ("visa_free", "✅ Visa-Free Destinations", "green", groups.visa_free),
+    ("visa_on_arrival", "🛬 Visa on Arrival", "blue", groups.visa_on_arrival),
+    ("e_visa", "💻 eVisa Required", "orange", groups.e_visa),
+    ("visa_required", "📋 Visa Required", "red", groups.visa_required),
+    ("no_admission", "🚫 No Admission", "dark", groups.no_admission)
+  ] %}
+
+  {% for req_type, heading, color, items in section_data %}
+  {% if items %}
+  <section class="vf-section">
+    <h2 class="vf-heading vf-heading-{{ color }}">{{ heading }} <span class="count-badge">{{ items | length }}</span></h2>
+    <div class="country-grid">
+      {% for dest in items %}
+      <a href="/visa/{{ country.slug }}/{{ dest.slug }}"
+         class="country-chip chip-{{ color }}"
+         title="{{ country.nationality }} to {{ dest.name }}">
+        <span class="chip-flag">{{ dest.destination_code | flag }}</span>
+        <span class="chip-name">{{ dest.name }}</span>
+        {% if dest.duration %}<span class="chip-dur">{{ dest.duration }}</span>{% endif %}
+      </a>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+  {% endfor %}
+
+  <div class="back-links">
+    <a href="/" class="btn-back">← New Search</a>
+    <a href="/passport-ranking" class="btn-secondary">Passport Rankings →</a>
+  </div>
+
+  <div class="disclaimer" role="note">
+    <strong>⚠ Disclaimer:</strong> Visa data is sourced from publicly available datasets and may not
+    reflect the very latest requirements. Always verify with official embassies before travel.
+  </div>
+</article>
+{% endblock %}

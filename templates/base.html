@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ title }}</title>
+  <meta name="description" content="{{ meta_description | default('Check visa requirements for any passport and destination country.') }}" />
+  {% if canonical %}<link rel="canonical" href="{{ canonical }}" />{% endif %}
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="{{ title }}" />
+  <meta property="og:description" content="{{ meta_description | default('') }}" />
+  <meta property="og:url" content="{{ canonical | default(base_url) }}" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="VisaCheck" />
+
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#1d4ed8" />
+
+  <!-- Critical CSS (above-the-fold; non-critical loaded async below) -->
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:system-ui,-apple-system,sans-serif;background:#f8f9fa;color:#1a1a2e;line-height:1.6}
+    a{color:#1d4ed8;text-decoration:none}
+    .site-header{background:#fff;border-bottom:1px solid #e0e0e0;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+    .header-inner{display:flex;align-items:center;justify-content:space-between;padding:.85rem 1rem;max-width:1100px;margin:0 auto}
+    .logo{font-size:1.35rem;font-weight:800;color:#1d4ed8;text-decoration:none;letter-spacing:-.5px}
+    nav a{margin-left:1.25rem;color:#6b7280;font-size:.9rem;font-weight:500}
+    nav a:hover{color:#1d4ed8}
+    .layout{display:grid;grid-template-columns:1fr 300px;gap:2rem;max-width:1100px;margin:2rem auto;padding:0 1rem;align-items:start}
+    .main-content{min-width:0}
+    @media(max-width:768px){.layout{grid-template-columns:1fr}.sidebar{display:none}.hero{padding:1.75rem 1rem}}
+  </style>
+
+  <!-- Full stylesheet (non-render-blocking on modern browsers) -->
+  <link rel="preload" href="/static/css/style.css" as="style" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="/static/css/style.css" /></noscript>
+
+  {% if adsense_id %}
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ adsense_id }}" crossorigin="anonymous"></script>
+  {% endif %}
+
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="logo">✈ VisaCheck</a>
+      <nav>
+        <a href="/">Search</a>
+        <a href="/passport-ranking">Rankings</a>
+      </nav>
+    </div>
+
+    <!-- Leaderboard ad — 728×90 -->
+    <div id="ad-header" class="ad-slot ad-leaderboard" aria-label="Advertisement">
+      {% if adsense_id %}
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="{{ adsense_id }}"
+           data-ad-slot="LEADERBOARD_SLOT_ID"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      {% else %}
+      <div class="ad-placeholder-label">Ad — 728×90 leaderboard</div>
+      {% endif %}
+    </div>
+  </header>
+
+  <div class="layout">
+    <main class="main-content">
+      {% block content %}{% endblock %}
+    </main>
+
+    <aside class="sidebar">
+      <!-- Rectangle ad — 300×250 -->
+      <div id="ad-sidebar" class="ad-slot ad-rectangle sticky-ad" aria-label="Advertisement">
+        {% if adsense_id %}
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="{{ adsense_id }}"
+             data-ad-slot="RECTANGLE_SLOT_ID"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+        {% else %}
+        <div class="ad-placeholder-label">Ad — 300×250 rectangle</div>
+        {% endif %}
+      </div>
+    </aside>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/passport-ranking">Passport Rankings</a>
+      </div>
+      <p class="footer-disclaimer">
+        © {{ year }} VisaCheck &mdash; Visa data is for reference only and may be outdated.
+        Always verify requirements with the official embassy or immigration authority before travelling.
+      </p>
+    </div>
+  </footer>
+
+  <script src="/static/js/main.js" defer></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

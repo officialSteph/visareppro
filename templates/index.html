@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+
+{% block head %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "VisaCheck",
+  "url": "{{ base_url }}",
+  "description": "Check visa requirements for any passport to any destination",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": {
+      "@type": "EntryPoint",
+      "urlTemplate": "{{ base_url }}/visa/{passport_slug}/{destination_slug}"
+    },
+    "query-input": "required name=passport_slug required name=destination_slug"
+  }
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <h1>Visa Requirements Checker</h1>
+  <p class="hero-sub">
+    Select your passport country and destination — instantly see whether you need a visa,
+    how long you can stay, and exactly what documents to bring.
+  </p>
+
+  <form class="search-form" id="searchForm">
+    <div class="form-row">
+      <div class="form-group">
+        <label for="passportInput">Your Passport</label>
+        <div class="autocomplete-wrap">
+          <input id="passportInput" type="text" placeholder="e.g. Nigeria" autocomplete="off" spellcheck="false" required />
+          <input type="hidden" id="passportSlug" />
+          <ul class="autocomplete-list" id="passportList" role="listbox"></ul>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="destinationInput">Destination Country</label>
+        <div class="autocomplete-wrap">
+          <input id="destinationInput" type="text" placeholder="e.g. United States" autocomplete="off" spellcheck="false" required />
+          <input type="hidden" id="destinationSlug" />
+          <ul class="autocomplete-list" id="destinationList" role="listbox"></ul>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-search" aria-label="Check visa requirements">
+        Check Visa →
+      </button>
+    </div>
+    <p class="form-error hidden" id="formError" role="alert">Please select valid countries from the dropdown list.</p>
+  </form>
+</section>
+
+{% if popular %}
+<section class="popular-section">
+  <h2>Popular Searches</h2>
+  <p class="section-sub">The most searched passport → destination pairs</p>
+  <div class="popular-grid">
+    {% for item in popular %}
+    <a href="/visa/{{ item.passport.slug }}/{{ item.destination.slug }}"
+       class="popular-card popular-{{ item.color }}"
+       title="{{ item.passport.nationality }} to {{ item.destination.name }}">
+      <div class="popular-flags">
+        <span class="flag-emoji">{{ item.passport.code | flag }}</span>
+        <span class="arrow-icon">→</span>
+        <span class="flag-emoji">{{ item.destination.code | flag }}</span>
+      </div>
+      <div class="popular-names">
+        <span class="from-name">{{ item.passport.name }}</span>
+        <span class="to-name">{{ item.destination.name }}</span>
+      </div>
+      <span class="req-badge badge-{{ item.color }}">{{ item.label }}</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<section class="how-it-works">
+  <h2>How It Works</h2>
+  <div class="steps-grid">
+    <div class="step-card">
+      <div class="step-num">1</div>
+      <h3>Select Countries</h3>
+      <p>Choose your passport country and where you want to travel.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">2</div>
+      <h3>Get Instant Results</h3>
+      <p>See the visa type, maximum stay, and required documents in seconds.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">3</div>
+      <h3>Travel Prepared</h3>
+      <p>Follow the checklist and link to the official source before you book.</p>
+    </div>
+  </div>
+</section>
+
+<section class="tools-section">
+  <h2>More Tools</h2>
+  <div class="tools-grid">
+    <a href="/passport-ranking" class="tool-card">
+      <div class="tool-icon">🏆</div>
+      <h3>Passport Strength Ranking</h3>
+      <p>See which passports offer the most visa-free travel globally.</p>
+    </a>
+    <div class="tool-card tool-coming">
+      <div class="tool-icon">🗺</div>
+      <h3>Visa-Free Map</h3>
+      <p>Visual map of countries accessible with your passport. Coming soon.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  const countries = {{ countries | tojson }};
+  initAutocomplete(countries);
+</script>
+{% endblock %}
