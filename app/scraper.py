@@ -243,7 +243,7 @@ async def scrape_wikipedia_for_passport(passport_code: str) -> bool:
 
     _, name_to_code = _load_countries()
     docs_data = _load_documents()
-    soup = BeautifulSoup(resp.text, "lxml")
+    soup = BeautifulSoup(resp.text, "html.parser")
 
     parsed = 0
     for table in soup.find_all("table", class_="wikitable"):
